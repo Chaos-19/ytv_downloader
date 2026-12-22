@@ -1,110 +1,78 @@
-# 📥 YouTube Playlist Downloader Bot
+# ytv_downloader
 
-A Telegram bot that helps you easily download entire YouTube playlists in audio (MP3) or video (MP4) format, bundled neatly into a ZIP file.  
-Built using **Python**, **python-telegram-bot**, and **yt-dlp**.
+A Telegram bot that downloads YouTube videos or entire playlists as MP3 audio or MP4 video and sends them back as a ZIP file, right in the chat.
 
----
+[YouTube playlist or video] -> [Telegram bot] -> [ZIP with MP3/MP4 files]
 
-## ✨ Features
+## Features
 
-- Download entire YouTube playlists or single videos.
-- Choose between audio (MP3) and video (MP4).
-- Files are zipped and sent directly in chat.
-- Lightweight and easy to deploy.
-- Uses in-memory temporary data (no external database required).
+- Whole playlists or single videos
+- Choose audio (MP3) or video (MP4)
+- Files are zipped and delivered in chat
+- No database needed: temporary data lives in memory
+- Modular handlers and services, easy to extend
+- Error handling per command
 
----
+## Tech stack
 
-## 📦 Installation
+Python 3.10+, python-telegram-bot 21, yt-dlp, python-dotenv.
 
-1. **Clone this repository:**
-   ```bash
-   git clone https://github.com/yourusername/chaos-19-ytv_downloader.git
-   cd chaos-19-ytv_downloader
+ffmpeg must be installed and on your PATH for MP3 extraction.
 
-2. **Install dependencies:**
+## Project layout
 
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-3. **Create and configure `.env`:**
-
-   ```
-   BOT_TOKEN=your_telegram_bot_token_here
-   ```
-
-4. **Run the bot:**
-
-   ```bash
-   python bot.py
-   ```
-
----
-
-## 🚀 Usage
-
-1. Start the bot on Telegram: `/start`
-2. Send a **YouTube playlist URL** or a video URL.
-3. Choose your preferred format:
-
-   * 🎵 Audio (MP3)
-   * 📹 Video (MP4)
-4. Receive a ZIP file containing the downloaded media.
-
----
-
-## 🗂 Project Structure
-
-```text
-chaos-19-ytv_downloader/
-├── bot.py                   # Main bot runner and handler setup
-├── config.py                # Reserved for future configuration
-├── requirements.txt         # Python dependencies
-├── README.md                # Project documentation
-├── database/
-│   └── db.py                # In-memory temporary data storage
-├── handlers/                # Telegram command & callback handlers
-│   ├── downloader.py
-│   ├── start.py
-│   ├── help.py
-│   ├── fetch_metadata.py
-│   ├── echo.py
-│   └── error.py
-└── services/                # Downloading, zipping, and utility services
-    ├── youtube.py
-    ├── utils.py
-    └── __init__.py
+```
+bot.py                 # app setup, handlers registration
+config.py              # configuration
+handlers/
+  start.py             # /start
+  help.py              # /help
+  downloader.py        # format selection and download flow
+  fetch_metadata.py    # video and playlist metadata
+  echo.py, error.py    # fallbacks and error handling
+services/
+  youtube.py           # yt-dlp download and zip
+  utils.py             # zip helpers
+database/
+  db.py                # in-memory temporary storage
 ```
 
----
+## Getting started
 
-## ⚙️ Technologies Used
+1. Clone the repository:
 
-* [python-telegram-bot](https://github.com/python-telegram-bot/python-telegram-bot)
-* [yt-dlp](https://github.com/yt-dlp/yt-dlp)
-* [python-dotenv](https://github.com/theskumar/python-dotenv)
+```bash
+git clone https://github.com/Chaos-19/ytv_downloader.git
+cd ytv_downloader
+```
 
----
+2. Install dependencies:
 
-## 📄 License
+```bash
+pip install -r requirements.txt
+```
 
-This project is licensed under the [MIT License](LICENSE).
+3. Create `.env` in the root:
 
----
+```
+BOT_TOKEN=your_telegram_bot_token_here
+```
 
-## 🙌 Contributing
+Get a token from [@BotFather](https://t.me/BotFather) on Telegram.
 
-Pull requests, suggestions, and issues are welcome!
-Feel free to open an issue or submit a PR.
+4. Run:
 
----
+```bash
+python bot.py
+```
 
-## 📫 Contact
+## Usage
 
-If you'd like to reach out:
-**Chaos** – [Hirekalkidangetachew@outlook.com](mailto:your.email@example.com)
+1. Open the bot in Telegram and send `/start`.
+2. Send a YouTube video or playlist URL.
+3. Pick Audio (MP3) or Video (MP4).
+4. Receive a ZIP with your files.
 
----
+## License
 
-**Happy downloading! 🎉**
+MIT. See `LICENSE`.
